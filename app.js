@@ -177,7 +177,7 @@
 
   function update() {
     const result = answers();
-    localStorage.setItem(storageKey, JSON.stringify(result));
+
     const scores = scoredCategories(result);
     const answered = scores.filter((item) => item.score);
     const percent = Math.round((answered.length / data.categories.length) * 100);
@@ -219,7 +219,7 @@
 
   function loadSaved() {
     try {
-      setAnswers(JSON.parse(localStorage.getItem(storageKey) || "{}"));
+      setAnswers({});
     } catch {
       update();
     }
@@ -238,7 +238,7 @@
   });
   document.getElementById("reset").addEventListener("click", () => {
     form.reset();
-    localStorage.removeItem(storageKey);
+
     update();
   });
   document.getElementById("print").addEventListener("click", () => window.print());
@@ -249,3 +249,4 @@
   buildQuestions();
   loadSaved();
 })();
+
